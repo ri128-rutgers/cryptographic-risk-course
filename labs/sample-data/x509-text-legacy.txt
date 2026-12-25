@@ -1,0 +1,42 @@
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number:
+            33:0f:73:61:f1:1f:ab:be:b9:aa:67:95:b8:13:b0:44:4d:46:bf:90
+        Signature Algorithm: sha1WithRSAEncryption
+        Issuer: CN = legacy.lab.example, O = Lab Fixture
+        Validity
+            Not Before: Dec 24 16:04:30 2026 GMT
+            Not After : Dec 24 16:04:30 2027 GMT
+        Subject: CN = legacy.lab.example, O = Lab Fixture
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (1024 bit)
+                Modulus:
+                    00:e5:0e:df:ce:82:01:cd:3d:b1:71:ea:33:59:0b:
+                    50:4f:1f:73:6b:68:6a:cb:f3:81:3a:07:69:c8:ef:
+                    4a:37:50:84:f7:e4:fa:46:fd:3e:68:b4:10:ca:50:
+                    ce:24:f4:5a:83:77:76:88:b4:9e:84:3f:ec:0c:f7:
+                    05:8f:9b:be:ba:4b:e3:4b:f3:46:d6:67:32:b6:40:
+                    e0:a1:3b:92:0f:26:21:b2:95:f3:21:94:21:d6:75:
+                    97:a0:bd:7d:1e:91:5a:85:13:64:02:c5:e9:c7:87:
+                    57:dd:e2:5b:d0:c8:c0:06:19:84:e8:ea:cb:94:ec:
+                    42:ca:15:6b:d7:9a:39:9b:3f
+                Exponent: 65537 (0x10001)
+        X509v3 extensions:
+            X509v3 Subject Key Identifier: 
+                49:ED:60:B1:B3:8E:05:14:52:8B:43:AA:95:7C:8F:83:FF:BE:EA:22
+            X509v3 Authority Key Identifier: 
+                49:ED:60:B1:B3:8E:05:14:52:8B:43:AA:95:7C:8F:83:FF:BE:EA:22
+            X509v3 Basic Constraints: critical
+                CA:TRUE
+    Signature Algorithm: sha1WithRSAEncryption
+    Signature Value:
+        e0:d3:7f:63:7b:8f:52:3f:20:49:50:93:c9:06:ed:0d:56:31:
+        ff:ab:5f:de:66:5e:52:47:8e:e5:f5:88:13:ca:f5:8d:90:0c:
+        d6:1b:a0:b7:1c:2b:1e:a2:ba:e5:20:82:9e:e4:07:c8:83:9b:
+        53:77:19:e7:61:b1:e5:ed:9c:b3:ff:69:3b:4d:ab:1d:49:93:
+        09:d3:2c:16:1a:95:16:fe:6c:49:21:f6:24:0d:82:0e:17:4f:
+        8d:84:10:db:d1:f0:93:d5:fe:31:11:38:2c:d6:5e:18:50:44:
+        3e:25:43:03:f7:75:e7:5b:56:f1:f8:ab:45:19:4e:c9:79:cd:
+        fb:4e

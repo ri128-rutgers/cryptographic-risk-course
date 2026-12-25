@@ -1,0 +1,77 @@
+/* Practitioner, Week 1 depth: foundations, governance, authorization, first reading. */
+CRM.extend("c2w1", { mins: 420,
+before: [
+  {h:"Learn: what the cryptography in a connection actually does"},
+  {p:"You do not need the mathematics to run a migration, but you need a correct working model. A secure connection does three separate jobs, and each uses a different kind of algorithm. The migration treats each differently."},
+  {table:{head:["Job","Classical algorithms","What a quantum computer does to it","Replacement"],rows:[
+    ["**Key establishment**: two parties agree a secret key over an open network","RSA key transport, Diffie-Hellman, ECDH (X25519, P-256)","Shor's algorithm recovers the secret from the recorded exchange. Past traffic becomes readable.","ML-KEM (FIPS 203), usually in a hybrid such as X25519MLKEM768"],
+    ["**Authentication**: one party proves who it is with a signature","RSA, ECDSA, Ed25519 signatures and certificates","Shor's algorithm lets an attacker forge signatures, but only once the machine exists. Nothing recorded today is exposed.","ML-DSA (FIPS 204), SLH-DSA (FIPS 205)"],
+    ["**Bulk protection**: encrypting and integrity-protecting the data itself","AES-GCM, ChaCha20-Poly1305, SHA-2, HMAC","Grover's algorithm gives at most a square-root speed-up, countered by 256-bit keys.","No change. Prefer AES-256 and SHA-384 for long-lived data"]]}},
+  {p:"This is why the order of work is fixed: **key establishment first** because of harvest-now, decrypt-later; **signatures second** because forgery needs a working machine, though the systems that are hardest to change (roots of trust, firmware signing) must start early because of lead time; **symmetric algorithms last** because they only need a key-length check."},
+  {refs:["shor","grover","bernsteinLange","mosca"]},
+  {h:"Learn: a key-encapsulation mechanism is not a drop-in for Diffie-Hellman"},
+  {p:"ML-KEM is a **key-encapsulation mechanism** (KEM). One side publishes an encapsulation key. The other side uses it to produce a ciphertext and a shared secret. The first side decapsulates the ciphertext to recover the same secret. Diffie-Hellman is symmetric: both sides send the same kind of value. A KEM is not. Protocols that assumed Diffie-Hellman's shape (some key-agreement and messaging designs, static-static exchanges) need redesign, not a library swap. TLS 1.3 was easy to adapt because its key exchange already had a request and response shape."},
+  {std:["fips203","sp800227","rfc8446","rfc10024"]},
+  {h:"Learn: sizes are the practical problem"},
+  {p:"Post-quantum algorithms are fast. What changes is size. The table below was measured on the build machine for this course with `labs/scripts/pqc_bench.py`; sizes are fixed by the standards, timings vary by machine. Run the script yourself in Lab 1."},
+  {table:{head:["Algorithm","Public key (bytes)","Ciphertext or share (bytes)","Signature (bytes)","Sign or encapsulate (ms)"],rows:[
+    ["X25519","32","32","","0.05"],["ML-KEM-768","1,184","1,088","","0.03"],["ML-KEM-1024","1,568","1,568","","0.02"],
+    ["RSA-2048","256","","256","0.52"],["ECDSA P-256","65","","about 71","0.02"],["Ed25519","32","","64","0.03"],
+    ["ML-DSA-44","1,312","","2,420","0.60"],["ML-DSA-65","1,952","","3,309","1.38"],["ML-DSA-87","2,592","","4,627","1.61"]]}},
+  {callout:{kind:"key",title:"What the sizes break",text:"A hybrid key share no longer fits in one network packet with the rest of the TLS ClientHello, which exposes middleboxes that mishandle split messages. A certificate chain signed with ML-DSA is several times larger, which matters for constrained devices, smart cards, and any protocol with a fixed field size. Plan tests for these, not for speed."}},
+  {refs:["paquin","sikeridis","cfPq"]},
+  {h:"Worked example: reading a handshake line by line"},
+  {p:"This is the real output of `openssl s_client` against the lab's classical server (`labs/sample-data/s_client-tls12-rsa.txt`). Every line a practitioner needs is here."},
+  {output:{caption:"openssl s_client -connect portal.lab.example:443 (TLS 1.2, RSA certificate)",text:"Certificate chain\n 0 s:CN = portal.lab.example, O = Lab Fixture\n   i:CN = portal.lab.example, O = Lab Fixture\n   a:PKEY: rsaEncryption, 2048 (bit); sigalg: RSA-SHA256\n   v:NotBefore: Dec 24 16:04:30 2026 GMT; NotAfter: Dec 24 16:04:30 2027 GMT\n---\nPeer signing digest: SHA256\nPeer signature type: RSA-PSS\nServer Temp Key: X25519, 253 bits\n---\nSSL handshake has read 1484 bytes and written 386 bytes\n---\nNew, TLSv1.2, Cipher is ECDHE-RSA-AES256-GCM-SHA384\nServer public key is 2048 bit"}},
+  {table:{head:["Line","What it tells you","Classification"],rows:[
+    ["`a:PKEY: rsaEncryption, 2048 (bit); sigalg: RSA-SHA256`","The certificate holds an RSA-2048 key and was signed with RSA and SHA-256. This is **authentication**.","Plan to replace (signature)"],
+    ["`Server Temp Key: X25519, 253 bits`","The session key was agreed with X25519. This is **key establishment**, and it is the harvest-now exposure.","Plan to replace, first"],
+    ["`New, TLSv1.2`","Protocol version. Hybrid post-quantum groups are defined for TLS 1.3, so this server must move to 1.3 before it can use one.","Review: a prerequisite"],
+    ["`Cipher is ECDHE-RSA-AES256-GCM-SHA384`","Key exchange ECDHE, authentication RSA, bulk AES-256-GCM, hash SHA-384. The last two stay.","Mixed: split it into parts"],
+    ["`handshake has read 1484 bytes`","Baseline size. You will compare this after the change.","Evidence"]]}},
+  {p:"Paste the same file into the Discovery Workbench and compare its classification with this table. They should agree. Where a tool and your own reading disagree, find out why before you trust either."},
+  {h:"Learn: governance before scanning"},
+  {p:"A scan run without authority creates risk and findings nobody owns. Four documents come first. Templates for each are in the take-away kit; adapt them, do not adopt them unread."},
+  {table:{head:["Document","What it settles","Maps to"],rows:[
+    ["Program charter","Scope, sponsor, the lead's authority, decision rights, reporting line, budget line","CSF 2.0 GV.RR-01, GV.RR-02; SP 800-53 PM-2, PM-29"],
+    ["Responsibility chart (RACI)","Who inventories, who decides priority, who changes systems, who signs","CSF 2.0 GV.RR-02; ISO/IEC 27001 clause 5.3"],
+    ["Cryptographic standard","Approved, deprecated and disallowed algorithms with dates; key lengths; certificate lifetimes; exception process","SP 800-53 SC-13, SC-12; ISO/IEC 27001 A.8.24; PCI DSS 12.3.3"],
+    ["Rules of engagement","Which networks and systems may be scanned, when, by whom, with what tools, and who is told","SP 800-53 CA-8, RA-5; SP 800-115"]]}},
+  {download:{file:"templates/program-charter.md",label:"Program charter"}},
+  {download:{file:"templates/raci.csv",label:"Responsibility chart (RACI)"}},
+  {download:{file:"templates/cryptographic-standard.md",label:"Cryptographic standard",note:"Approved, deprecated and disallowed lists with dates from NIST IR 8547."}},
+  {download:{file:"templates/rules-of-engagement.md",label:"Rules of engagement for discovery"}},
+  {callout:{kind:"warn",title:"Authorization is not optional",text:"Scanning systems you do not own or have written permission to test can break laws and contracts, and active scans can disturb fragile equipment such as medical devices and industrial controllers. Get the rules of engagement signed before Lab 2. For hosted services, read the provider's testing policy."}},
+  {h:"Learn: state the threat the way a risk assessor would"},
+  {p:"NIST SP 800-30 asks for a threat source, a threat event, a vulnerability, a likelihood and an impact. Writing the quantum risk in that form removes the hype and makes it comparable with every other risk on the register."},
+  {table:{head:["Element","Harvest-now, decrypt-later","Signature forgery"],rows:[
+    ["Threat source","A well-resourced adversary able to record traffic in transit","The same, later, with access to a cryptographically relevant quantum computer"],
+    ["Threat event","Record encrypted sessions now; decrypt when able","Forge a certificate, software update or signed record"],
+    ["Vulnerability","Key establishment with RSA, Diffie-Hellman or elliptic curves","Signatures and roots of trust using RSA or elliptic curves"],
+    ["Likelihood driver","Whether traffic crosses networks others can observe; how long the data stays sensitive","When such a machine exists; how long the signature must be trusted"],
+    ["Impact","Loss of confidentiality of everything recorded","Loss of integrity and authenticity; system compromise"],
+    ["Treatment","Post-quantum key establishment now, long-lived data first","Post-quantum signatures on the standards' schedule; long-lead items started early"]]}},
+  {std:["sp80030","sp80037","csf2"]},
+  {reading:[
+    {id:"ir8547",read:"Sections 1 to 4, and the transition tables",q:"Which algorithm families are deprecated after 2030 and disallowed after 2035? What does 'deprecated' permit?"},
+    {id:"cswp39",read:"Sections 1 to 3",q:"How does NIST define cryptographic agility, and which parties does it say must act?"},
+    {id:"joseph",read:"Whole paper (7 pages)",q:"What do the authors recommend an organization does first, and why do they favor hybrids?"},
+    {id:"cisaReady",read:"Whole factsheet (4 pages)",q:"What three actions do CISA, NSA and NIST ask of every organization?"}]},
+  {h:"Lab 1, continued: measure, then write it down"},
+  {steps:["Install the lab kit prerequisites (`labs/README.md`). Record `openssl version` and whether `openssl list -kem-algorithms` shows ML-KEM.","Run `python3 labs/scripts/pqc_bench.py --csv bench.csv`. Compare your sizes with the table above. They must match; timings will differ.","Take a first reading of **three systems you are authorized to test**: one public website, one internal service, one remote-administration endpoint. Save each capture.","Classify each line yourself using the worked example, then check against the Discovery Workbench.","Draft the charter, the responsibility chart and the rules of engagement from the templates. Get the rules of engagement signed."]},
+  {code:{caption:"Measure sizes and timings on your own machine",text:"python3 labs/scripts/pqc_bench.py --iterations 200 --csv bench.csv"}},
+  {details:{summary:"Self-check: what a good Week 1 submission contains",blocks:[
+    {table:{head:["Criterion","Meets the standard","Exceeds"],rows:[
+      ["Charter","Names sponsor, lead, scope, decision rights and reporting line","Budget line and a review date; signed"],
+      ["Responsibility chart","Every activity has exactly one accountable role","Covers suppliers and the signer of each certification"],
+      ["Rules of engagement","Targets, times, tools and contacts listed; signed by the system owners","Covers fragile systems and hosted services explicitly"],
+      ["First reading","Three captures, each line classified correctly as key establishment, authentication or bulk","Differences between your reading and the tool explained"],
+      ["Bench results","Sizes match the standards","A note on which of your systems are size-sensitive"]]}}]}}
+],
+quiz: [
+  {id:"c2w1q4",q:"In the line `Server Temp Key: X25519, 253 bits`, which job is being reported, and why does it matter most?",o:["Authentication; it proves the server's identity","Key establishment; it is the part exposed to harvest-now, decrypt-later","Bulk encryption; it is the slowest part","Hashing; it is already post-quantum"],a:1,why:"The temporary key is the key exchange. Recorded today, it can be broken later to reveal the session."},
+  {id:"c2w1q5",q:"Why can ML-KEM not simply replace Diffie-Hellman in every protocol?",o:["It is too slow","It is a key-encapsulation mechanism with an asymmetric request and response shape, so protocols built around Diffie-Hellman's symmetric shape need redesign","It is not standardized","It needs special hardware"],a:1,why:"A KEM has encapsulate and decapsulate roles. Protocols that relied on both sides contributing the same kind of value must be reworked."},
+  {id:"c2w1q6",q:"Your benchmark shows ML-DSA-65 signs in about a millisecond. What is the main deployment concern?",o:["Speed","Signature and key size: about 3,300 and 1,950 bytes, which affects certificate chains, constrained devices and fixed-size fields","It cannot be verified","It uses too much memory to run on servers"],a:1,why:"Performance is rarely the obstacle. Size is."},
+  {id:"c2w1q7",q:"Which document must be signed before any discovery scan?",o:["The board packet","The rules of engagement naming targets, times, tools and contacts","The vendor questionnaire","The CBOM"],a:1,why:"Scanning without written authority creates legal and operational risk."},
+  {id:"c2w1q8",q:"Under NIST IR 8547, what does 'deprecated' mean for an algorithm after 2030?",o:["It stops working","It may still be used, but the organization must accept and document the risk","It is illegal","It is the same as disallowed"],a:1,why:"Deprecated permits use with accepted risk. Disallowed, after 2035, does not."}
+]});

@@ -1,0 +1,11 @@
+{
+  "name": "Cryptographic Risk and Agility labs",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "learner",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts": [8000],
+  "portsAttributes": { "8000": { "label": "Course site", "onAutoForward": "openPreview" } },
+  "postCreateCommand": "openssl version && python3 labs/scripts/pqc_bench.py --iterations 20",
+  "postAttachCommand": "python3 -m http.server 8000 >/dev/null 2>&1 &",
+  "customizations": { "vscode": { "settings": { "terminal.integrated.defaultProfile.linux": "bash" } } }
+}

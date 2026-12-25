@@ -1,0 +1,48 @@
+Can't use SSL_get_servername
+depth=0 CN = api.lab.example, O = Lab Fixture
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 CN = api.lab.example, O = Lab Fixture
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN = api.lab.example, O = Lab Fixture
+   i:CN = api.lab.example, O = Lab Fixture
+   a:PKEY: id-ecPublicKey, 256 (bit); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 24 16:04:31 2026 GMT; NotAfter: Dec 24 16:04:31 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIBtjCCAVugAwIBAgIUEmDT/M5RAP0gR2dkO4gR6ypK2mQwCgYIKoZIzj0EAwIw
+MDEYMBYGA1UEAwwPYXBpLmxhYi5leGFtcGxlMRQwEgYDVQQKDAtMYWIgRml4dHVy
+ZTAeFw0yNjEyMjQxNjA0MzFaFw0yNzEyMjQxNjA0MzFaMDAxGDAWBgNVBAMMD2Fw
+aS5sYWIuZXhhbXBsZTEUMBIGA1UECgwLTGFiIEZpeHR1cmUwWTATBgcqhkjOPQIB
+BggqhkjOPQMBBwNCAATYuUxLTNUpKZEgpErrdisQwICFXW8Zpi0Nx6Zy9Vc3Kvaz
+/eI89R1XFjEqrApm6aRprAEs0jPgo+E6PYo06hOao1MwUTAdBgNVHQ4EFgQUZ7Y2
+eZyx4Xq93w+wM6B/uA15iUowHwYDVR0jBBgwFoAUZ7Y2eZyx4Xq93w+wM6B/uA15
+iUowDwYDVR0TAQH/BAUwAwEB/zAKBggqhkjOPQQDAgNJADBGAiEA/rzfZPGNSYKv
+Sr1PACMu+69FxRcnl1sWpRYJdglhepUCIQCMFNkeFsF+H/kN7VHN4Z2SOIel1Xq7
+fUum27R75nUszg==
+-----END CERTIFICATE-----
+subject=CN = api.lab.example, O = Lab Fixture
+issuer=CN = api.lab.example, O = Lab Fixture
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ECDSA
+Server Temp Key: X25519, 253 bits
+---
+SSL handshake has read 813 bytes and written 373 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Server public key is 256 bit
+Secure Renegotiation IS NOT supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 18 (self-signed certificate)
+---
+DONE

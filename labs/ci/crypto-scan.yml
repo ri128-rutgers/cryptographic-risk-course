@@ -1,0 +1,36 @@
+# GitHub Actions workflow: scan every pull request for cryptographic choices.
+# Copy to .github/workflows/crypto-scan.yml in an application repository, with labs/rules and labs/scripts.
+# Fails the build on new weak cryptography (Semgrep ERROR). Quantum-vulnerable use is reported, not failed.
+# Written for this course and checked for YAML validity only; it was not executed on GitHub.
+name: crypto-scan
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Semgrep
+        run: pip install semgrep
+      - name: Structural scan (fails on weak-today findings)
+        run: semgrep scan --metrics=off --error --severity ERROR --config labs/rules/crypto-semgrep.yaml .
+      - name: Full report (quantum-vulnerable and post-quantum use)
+        if: always()
+        run: |
+          semgrep scan --metrics=off --config labs/rules/crypto-semgrep.yaml --json --output semgrep-crypto.json . || true
+          python3 labs/scripts/crypto_scan.py . --csv crypto-findings.csv
+      - name: Keep the reports as build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crypto-scan
+          path: |
+            semgrep-crypto.json
+            crypto-findings.csv

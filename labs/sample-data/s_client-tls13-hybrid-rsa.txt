@@ -1,0 +1,58 @@
+Connecting to 127.0.0.1
+Can't use SSL_get_servername
+depth=0 CN=portal.lab.example, O=Lab Fixture
+verify error:num=18:self-signed certificate
+verify return:1
+depth=0 CN=portal.lab.example, O=Lab Fixture
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=portal.lab.example, O=Lab Fixture
+   i:CN=portal.lab.example, O=Lab Fixture
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Dec 24 16:04:30 2026 GMT; NotAfter: Dec 24 16:04:30 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIDRzCCAi+gAwIBAgIUDhta4ERD+GoEue9izXHjdlDYAeowDQYJKoZIhvcNAQEL
+BQAwMzEbMBkGA1UEAwwScG9ydGFsLmxhYi5leGFtcGxlMRQwEgYDVQQKDAtMYWIg
+Rml4dHVyZTAeFw0yNjEyMjQxNjA0MzBaFw0yNzEyMjQxNjA0MzBaMDMxGzAZBgNV
+BAMMEnBvcnRhbC5sYWIuZXhhbXBsZTEUMBIGA1UECgwLTGFiIEZpeHR1cmUwggEi
+MA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCx5Q2Y3fMMqtehtqqU9zpoJas1
+SR6GiMUjb27hZ0rqPMyh88F8WzoPDqy3T1mr4IyL600a4+MM/oRh4H1MngwtJRIX
+QMykKw0nJtfU1EUxe4O5+vg3x1JGwi2w7cg74nYGYB054hBbxkIbCD35fFNcY+ZT
+eu6tpSss5Cvssfa33NAo9vLkm6Ip3CvyvOS7ePhqsp24igMBb0ntbPTS9wIS3Jat
+cmFN9m17KyX5IJWYGwY5fUajAKj0in2educjxjC7sZwolcufrFPZ9vz9dItSRQWg
+GDyzMor5lwqBxE7CgQ4B+SNy+sGJpOn4hmlz4cVJZgHmimo/Hgyc/Btp5aVdAgMB
+AAGjUzBRMB0GA1UdDgQWBBRD9Ea1Iqzdz4b5cdzZKAiow0T80TAfBgNVHSMEGDAW
+gBRD9Ea1Iqzdz4b5cdzZKAiow0T80TAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3
+DQEBCwUAA4IBAQB5rxMhVEVBENZrshIy4wLjkvHfQHc2eMb97p89RCAEzUWSNGrM
+SjCIFg76QhFGJKqVtWI5a4Hq68VwJOgtdewlWF3wRNg4Yn8guejK0qiFwFQCIwaK
+xlR5Y4jZdljAnaruO8YHPtVcPtw/noASuTPFDY4knU3gcGGGQOYkQZ+ZBBBRbieV
+yApqEacTaXuKwS+c3JK06U6cCH94lMEYShwKOoBPKUSo1cN92KOzIMiXAFZcRXtt
+OI+vYJ6jlPanJ+fzcStcIPnP1JJpSNIf8gSJQ70LE5IS8+NIs0cgYSg1frtE0s2e
+XONZ240/+sHKGpNmNeChCIxvUWC/jGrCR/hQ
+-----END CERTIFICATE-----
+subject=CN=portal.lab.example, O=Lab Fixture
+issuer=CN=portal.lab.example, O=Lab Fixture
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: rsa_pss_rsae_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+---
+SSL handshake has read 2487 bytes and written 1556 bytes
+Verification error: self-signed certificate
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 2048 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 18 (self-signed certificate)
+---
+DONE

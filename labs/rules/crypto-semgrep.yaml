@@ -1,0 +1,97 @@
+# Semgrep rules that find cryptographic choices in source code.
+# Run:  semgrep scan --metrics=off --config labs/rules/crypto-semgrep.yaml <folder>
+# Severity: ERROR = weak today (fix now). WARNING = quantum-vulnerable (plan to replace). INFO = post-quantum in use.
+# These rules find where algorithms are named. They do not prove reachability; confirm with the code owner.
+rules:
+  - id: crm-python-weak-hash
+    languages: [python]
+    severity: ERROR
+    message: "MD5 or SHA-1 in use. Disallowed for signatures and integrity (NIST SP 800-131A). Replace with SHA-256 or stronger."
+    metadata: {crm-status: fix-now, reference: "NIST SP 800-131A"}
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
+      - pattern: cryptography.hazmat.primitives.hashes.SHA1()
+      - pattern: cryptography.hazmat.primitives.hashes.MD5()
+  - id: crm-python-rsa-small-key
+    languages: [python]
+    severity: ERROR
+    message: "RSA key under 2048 bits. Disallowed (NIST SP 800-131A)."
+    metadata: {crm-status: fix-now, reference: "NIST SP 800-131A"}
+    patterns:
+      - pattern: cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key(..., key_size=$N, ...)
+      - metavariable-comparison: {metavariable: $N, comparison: $N < 2048}
+  - id: crm-python-quantum-vulnerable-keygen
+    languages: [python]
+    severity: WARNING
+    message: "Quantum-vulnerable public-key algorithm generated in code. Deprecated after 2030, disallowed after 2035 (NIST IR 8547). Route through a policy-driven interface."
+    metadata: {crm-status: plan-to-replace, reference: "NIST IR 8547"}
+    pattern-either:
+      - pattern: cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key(...)
+      - pattern: cryptography.hazmat.primitives.asymmetric.ec.generate_private_key(...)
+      - pattern: cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.generate()
+      - pattern: cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.generate()
+      - pattern: cryptography.hazmat.primitives.asymmetric.dh.generate_parameters(...)
+  - id: crm-python-post-quantum
+    languages: [python]
+    severity: INFO
+    message: "NIST post-quantum algorithm in use. Record the parameter set in the CBOM."
+    metadata: {crm-status: post-quantum, reference: "FIPS 203, FIPS 204"}
+    pattern-either:
+      - pattern: cryptography.hazmat.primitives.asymmetric.mlkem.$C.generate()
+      - pattern: cryptography.hazmat.primitives.asymmetric.mldsa.$C.generate()
+  - id: crm-java-weak-algorithm
+    languages: [java]
+    severity: ERROR
+    message: "Weak algorithm requested from the Java provider: $ALG. Replace (NIST SP 800-131A)."
+    metadata: {crm-status: fix-now, reference: "NIST SP 800-131A"}
+    patterns:
+      - pattern-either:
+          - pattern: javax.crypto.Cipher.getInstance($ALG, ...)
+          - pattern: java.security.MessageDigest.getInstance($ALG, ...)
+          - pattern: java.security.Signature.getInstance($ALG, ...)
+          - pattern: Cipher.getInstance($ALG, ...)
+          - pattern: MessageDigest.getInstance($ALG, ...)
+          - pattern: Signature.getInstance($ALG, ...)
+      - metavariable-regex: {metavariable: $ALG, regex: '(?i)^"(DES|DESede|RC4|ARCFOUR|MD5|SHA-?1|.*/ECB/.*|SHA1with.*|MD5with.*)(/.*)?"$'}
+  - id: crm-java-quantum-vulnerable
+    languages: [java]
+    severity: WARNING
+    message: "Quantum-vulnerable public-key algorithm requested: $ALG. Deprecated after 2030, disallowed after 2035 (NIST IR 8547)."
+    metadata: {crm-status: plan-to-replace, reference: "NIST IR 8547"}
+    patterns:
+      - pattern-either:
+          - pattern: java.security.KeyPairGenerator.getInstance($ALG, ...)
+          - pattern: KeyPairGenerator.getInstance($ALG, ...)
+          - pattern: javax.crypto.KeyAgreement.getInstance($ALG, ...)
+          - pattern: KeyAgreement.getInstance($ALG, ...)
+      - metavariable-regex: {metavariable: $ALG, regex: '(?i)^"(RSA|EC|ECDH|DH|DiffieHellman|DSA|Ed25519|X25519|EdDSA|XDH)"$'}
+  - id: crm-go-weak-or-vulnerable
+    languages: [go]
+    severity: WARNING
+    message: "Classical public-key or weak primitive imported. Check use against NIST IR 8547 and SP 800-131A."
+    metadata: {crm-status: review, reference: "NIST IR 8547"}
+    pattern-either:
+      - pattern: rsa.GenerateKey(...)
+      - pattern: ecdsa.GenerateKey(...)
+      - pattern: md5.New()
+      - pattern: sha1.New()
+      - pattern: des.NewCipher(...)
+  - id: crm-js-weak-hash
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "MD5 or SHA-1 requested from Node crypto. Replace with SHA-256 or stronger."
+    metadata: {crm-status: fix-now, reference: "NIST SP 800-131A"}
+    patterns:
+      - pattern: $C.createHash($ALG, ...)
+      - metavariable-regex: {metavariable: $ALG, regex: '(?i)^["''](md5|sha1)["'']$'}
+  - id: crm-js-quantum-vulnerable-keygen
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "Quantum-vulnerable key pair generated: $ALG (NIST IR 8547)."
+    metadata: {crm-status: plan-to-replace, reference: "NIST IR 8547"}
+    patterns:
+      - pattern-either:
+          - pattern: $C.generateKeyPairSync($ALG, ...)
+          - pattern: $C.generateKeyPair($ALG, ...)
+      - metavariable-regex: {metavariable: $ALG, regex: '(?i)^["''](rsa|rsa-pss|ec|ed25519|x25519|dh|dsa)["'']$'}
