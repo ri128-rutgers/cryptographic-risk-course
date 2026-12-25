@@ -1,0 +1,232 @@
+// Why the locks keep changing | Foundations and triggers
+::c1m0q1::Which statement about cryptography in an organization is most accurate? {
+  ~It is chosen once and lasts the life of the system
+  =It is replaced periodically for several different reasons, and the pace of change is rising #Algorithm breaks, retirement dates, library flaws, certificate rules and exposed keys all force change.
+  ~It only changes when a quantum computer is built
+  ~It is the vendor's concern alone
+}
+
+// Why the locks keep changing | Foundations and triggers
+::c1m0q2::A flaw is announced in an encryption library used across the internet. Which organizations recover fastest? {
+  ~The largest
+  =Those that already know where the library runs and can patch and reissue keys quickly #Knowing where your cryptography is, and being able to change it, is the capability every trigger tests.
+  ~Those with the newest hardware
+  ~Those with the most vendors
+}
+
+// Why the locks keep changing | Foundations and triggers
+::c1m0q3::Why does this course use post-quantum migration as its example? {
+  ~It is the only cryptographic change that matters
+  =It is the largest current case, with published dates, and it exercises every step an organization will need again #The case is current and complete; the method is what carries over.
+  ~Because quantum computers are already breaking encryption
+  ~Because the other changes are finished
+}
+
+// Two protections you use every day | Foundations and triggers
+::c1m1q1::A hospital's software vendor pushes an update. Which protection tells the hospital's servers that the update really came from the vendor? {
+  ~Encryption
+  =A digital signature #Signatures prove origin and integrity. Encryption would hide the update's contents but would not prove who sent it.
+  ~A firewall
+  ~A password
+}
+
+// Two protections you use every day | Foundations and triggers
+::c1m1q2::Which statement is accurate? {
+  ~Encryption only matters for data stored on disks
+  =Encryption protects data both in transit and at rest #Encryption covers data moving across networks and data sitting in storage.
+  ~Signatures keep data secret
+  ~Only technology companies depend on these protections
+}
+
+// Two protections you use every day | Foundations and triggers
+::c1m1q3::Your organization uses a cloud payroll provider. Whose cryptography protects your employees' payroll data in that system? {
+  ~Yours alone
+  =Mostly the provider's, which you inherit #Most organizations inherit the bulk of their cryptography from suppliers, which is why vendor questions matter.
+  ~Nobody's; cloud data is not encrypted
+  ~The employees'
+}
+
+// Two protections you use every day | Foundations and triggers
+::c1m1q4::Who chose the encryption used when you sign in to your bank? {
+  ~You did
+  =The people who built your browser and the bank's systems #Cryptography is built into products, which is why suppliers set much of every organization's timeline.
+  ~Your internet provider
+  ~Nobody; it is automatic and fixed forever
+}
+
+// Three pressures on the same locks | Foundations and triggers
+::c1m2q1::A colleague says, "Quantum computers that can break encryption do not exist, so there is nothing to do yet." What is the best response? {
+  ~They are right; wait for a working machine
+  =The risk is not only quantum, and migration takes years, so planning starts before the threat is proven #Three pressures converge, large migrations take years, and data copied today can be read later.
+  ~Encryption has already been broken, so it is too late
+  ~Only government needs to act
+}
+
+// Three pressures on the same locks | Foundations and triggers
+::c1m2q2::What did NIST say on December 3, 2026? {
+  ~That RSA has been broken
+  ~That its post-quantum standards are withdrawn
+  =That it remains confident in its post-quantum standards and will publish a faster retirement schedule for older methods #NIST reaffirmed FIPS 203 to 205 and announced a more aggressive deprecation timeline to come.
+  ~Nothing
+}
+
+// Three pressures on the same locks | Foundations and triggers
+::c1m2q3::Which is an example of the "plumbing" pressure? {
+  ~A larger quantum computer
+  =A server still accepting an outdated protocol version #Plumbing failures are about how cryptography is configured and deployed, not the math.
+  ~A new mathematical proof
+  ~A longer password policy
+}
+
+// Three pressures on the same locks | Foundations and triggers
+::c1m2q4::What does the SHA-1 episode show? {
+  ~That algorithms never fail
+  =That retiring a widely used algorithm took more than a decade even with clear warning #Weaknesses were shown in 2005 and a practical break in 2017, with systems still depending on it.
+  ~That quantum computers already exist
+  ~That encryption is unnecessary
+}
+
+// Harvest now, decrypt later | Rank
+::c1m3q1::A law firm's files for a merger must stay confidential for 15 years. The firm expects its migration to take 4 years. For the data to be safe, how long must today's encryption hold? {
+  ~At least 4 years
+  ~At least 11 years
+  ~At least 15 years
+  =More than 19 years #Data lifetime plus migration time is 19 years. If today's locks fail sooner, data sent before the migration finishes is exposed.
+}
+
+// Harvest now, decrypt later | Rank
+::c1m3q2::Why does harvest-now, decrypt-later affect encryption more urgently than signatures? {
+  ~Signatures cannot be forged
+  =Encrypted data captured today can be decrypted later, while a signature must be forged at the time it is relied on #Captured ciphertext keeps its value. A forged signature generally has to be produced while the old algorithm is still trusted.
+  ~Signatures are already post-quantum
+  ~It does not; they are identical
+}
+
+// Harvest now, decrypt later | Rank
+::c1m3q3::Which organization faces the greatest harvest-now exposure? {
+  ~A retailer holding card numbers that expire in three years
+  =A health system holding lifetime medical records #Exposure grows with how long the data must stay private.
+  ~A news site with public articles
+  ~A weather service
+}
+
+// Harvest now, decrypt later | Rank
+::c1m3q4::How would an organization know its encrypted traffic had been copied for later decryption? {
+  ~An alert would fire
+  =It usually would not; copying traffic in transit leaves no trace on the organization's systems #The response has to be preventive, guided by how long the data stays sensitive.
+  ~Files would go missing
+  ~The bank would call
+}
+
+// What replaces what, and by when | Standards and timelines
+::c1m4q1::Which standard replaces RSA and elliptic-curve methods for key exchange? {
+  ~AES-256
+  =ML-KEM (FIPS 203) #ML-KEM is the key-encapsulation mechanism standardized in FIPS 203.
+  ~SHA-3
+  ~TLS 1.2
+}
+
+// What replaces what, and by when | Standards and timelines
+::c1m4q2::Under NIST IR 8547 as published, what happens to quantum-vulnerable public-key algorithms after 2035? {
+  ~They are recommended
+  ~They are deprecated
+  =They are disallowed #Deprecated after 2030, disallowed after 2035, with a faster schedule announced.
+  ~Nothing changes
+}
+
+// What replaces what, and by when | Standards and timelines
+::c1m4q3::What does "cryptographic agility" mean? {
+  ~Encrypting data faster
+  =Being able to replace cryptographic algorithms without rebuilding systems #Agility is the standing capability to change algorithms as standards and threats change.
+  ~Using the longest keys available
+  ~Outsourcing security to a vendor
+}
+
+// What replaces what, and by when | Standards and timelines
+::c1m4q4::A colleague says\: "We use AES-256, so quantum computers are not our problem." What is the best reply? {
+  ~Correct
+  =AES stays, but the keys for it are agreed with public-key methods that must be replaced #The exposure is in key exchange and signatures, not in AES.
+  ~AES is broken by quantum computers
+  ~We should stop encrypting
+}
+
+// What replaces what, and by when | Standards and timelines
+::c1m4q5::What does a hybrid key exchange do? {
+  ~Uses two quantum computers
+  =Combines a classical method and a post-quantum method so an attacker must break both #Hybrid is the common, cautious first step.
+  ~Removes encryption
+  ~Halves the key size
+}
+
+// What it means for your sector | Governance and accountability
+::c1m5q1::A regional bank's card-payment environment is assessed each year. What does the card-industry standard already require about cryptography? {
+  ~Nothing
+  =A documented inventory of cipher suites and protocols in use, reviewed at least every 12 months #PCI DSS v4.0.1 requirement 12.3.3 has required this since March 31, 2025.
+  ~Use of quantum computers
+  ~That all data be deleted annually
+}
+
+// What it means for your sector | Governance and accountability
+::c1m5q2::Why would a law firm with no regulator for cryptography still need to act? {
+  ~It would not
+  =Its regulated clients pass their requirements down, and the duty to protect client information applies #Client requirements and the professional duty of reasonable efforts both apply.
+  ~Law firms do not use encryption
+  ~Because of quantum computers in courtrooms
+}
+
+// What it means for your sector | Governance and accountability
+::c1m5q3::Under New York's financial cybersecurity regulation, who signs the annual certification of compliance? {
+  ~Any employee
+  ~An outside vendor
+  =The highest-ranking executive and the CISO #23 NYCRR 500.17(b) requires both signatures, due each April 15.
+  ~Nobody signs it
+}
+
+// Workshop: your one-page action note | Governance and accountability
+::c1wsq1::Which fact from your own organization most determines how urgent this is? {
+  ~The number of employees
+  =How long your most sensitive information must stay private, and whether it crosses networks others can observe #Data lifetime and exposure drive priority.
+  ~The brand of your laptops
+  ~Your annual revenue
+}
+
+// Workshop: your one-page action note | Governance and accountability
+::c1wsq2::Your action note names no lead for this work. What is the right next step? {
+  ~Wait for an audit
+  =Raise it with your manager and the security lead, with the note as the reason #The first action in most organizations is to name a lead.
+  ~Hire a quantum physicist
+  ~Buy new hardware
+}
+
+// Your part, and the final assessment | Verify
+::c1m6q1::A vendor's proposal says its product is "quantum-safe with military-grade encryption". What should you do? {
+  ~Accept it; the claim is clear
+  =Ask which algorithms and NIST standards are implemented, in which version, and for the validation certificate #The phrases are not testable. Algorithms, standards, versions and validation are.
+  ~Reject the vendor immediately
+  ~Ask for a discount
+}
+
+// Your part, and the final assessment | Verify
+::c1m6q2::A supplier says its new release uses ML-KEM for key exchange but still signs with RSA. How should you read that? {
+  ~The product is fully migrated
+  =Partly migrated\: key exchange addresses harvest-now risk, and signatures remain to be changed #Key exchange first is a sound order, but signatures must follow, and the roadmap should say when.
+  ~The product is insecure today
+  ~ML-KEM is not a real standard
+}
+
+// Your part, and the final assessment | Verify
+::c1m6q3::You are renewing a five-year contract for a records system. Which term best protects your organization? {
+  ~A promise to "stay current"
+  =A dated commitment to support named NIST standards, delivery of a cryptographic bill of materials, and the right to updates without repurchase #Named standards, dates, evidence and upgrade rights make the commitment enforceable.
+  ~A lower price
+  ~A longer contract
+}
+
+// Your part, and the final assessment | Verify
+::c1m6q4::Which action shows cryptographic agility rather than a one-time fix? {
+  ~Buying the longest keys available
+  ~Replacing one algorithm everywhere by hand
+  =Designing systems so algorithms are set by policy and can be changed through configuration #Agility is the ability to change again, not just to change once.
+  ~Turning off encryption during upgrades
+}
+

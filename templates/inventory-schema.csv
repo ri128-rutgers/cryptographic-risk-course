@@ -1,0 +1,24 @@
+Field,Required,Allowed values or format,Description,Example
+record_id,yes,text,Unique identifier,INV-0042
+system,yes,text,Business system or service,Patient portal
+component,yes,text,Where the cryptography sits,Edge load balancer
+owner,yes,name and role,Person who can approve a change,"J. Rivera, Director Digital Services"
+footprint_row,yes,web|edge|email|vpn|ssh|identity|database|file-transfer|software-supply-chain|device|data-at-rest|cloud|dns|supplier,Row of the footprint map,web
+crypto_use,yes,key-establishment|signature|certificate|symmetric|hash|protocol,What job the cryptography does,key-establishment
+protocol,no,text,Protocol and version,TLS 1.2
+algorithm,yes,text,Algorithm and parameters,ECDHE X25519
+key_size_or_parameter_set,no,text,Key size or parameter set,253 bits
+status,yes,fix-now|plan-to-replace|review|hybrid|post-quantum|keep,Classification per NIST IR 8547 and SP 800-131A,plan-to-replace
+data_protected,yes,text,Record types carried or stored,Clinical records
+data_lifetime_years,yes,number,Years the data must stay confidential (from the data lifetime register),50
+exposure,yes,internet|partner|internal|isolated,Where the traffic can be observed,internet
+change_control,yes,configuration|software-upgrade|vendor|hardware,Who or what controls the change,software-upgrade
+supplier,no,text,Supplier if vendor-controlled,
+migration_pattern,no,configure|upgrade|front|re-protect|rebuild-trust|replace,Pattern from Week 5,configure
+wave,no,fix-now|1|2|3|long-lead|none,Assigned wave,1
+evidence_file,yes,path,Where the raw output is stored,evidence/2027-03-12/portal-nmap.txt
+evidence_date,yes,YYYY-MM-DD,Date observed,2027-03-12
+tool_and_version,yes,text,Tool that produced the evidence,nmap 7.95
+vantage_points,yes,active|passive|host|code (one or more),How it was seen,active;host
+confidence,yes,confirmed|inferred|unknown,How sure you are,confirmed
+notes,no,text,Anything a reviewer needs,Origin link inspected separately: INV-0043

@@ -1,0 +1,16 @@
+Activity,Program lead,System owner,Security operations,Enterprise architecture,Procurement,Legal and compliance,Records management,CISO,Executive sponsor
+Approve charter and scope,R,C,C,C,C,C,I,A,A
+Maintain cryptographic standard,R,C,C,C,I,C,I,A,I
+Sign rules of engagement for discovery,R,A,C,I,I,C,I,I,I
+Run discovery and maintain CBOM,A,C,R,C,I,I,I,I,I
+Assign data lifetimes,C,C,I,I,I,C,A/R,I,I
+Rank systems and set waves,A/R,C,C,C,I,I,C,I,I
+Route fix-now items to vulnerability management,A,R,R,I,I,I,I,I,I
+Assess suppliers,A,C,C,I,R,C,I,I,I
+Negotiate contract clauses,C,I,I,I,R,A,I,I,I
+Approve production cryptographic change,C,A,R,C,I,I,I,I,I
+Accept risk for deprecated algorithm,C,R,C,C,I,C,I,A,I
+Run agility drill,A,R,R,C,I,I,I,I,I
+Prepare verification record and status packet,A/R,C,C,I,I,C,I,I,I
+Sign certification or attestation,C,I,I,I,I,C,I,R,A
+"R = responsible, A = accountable (exactly one per row), C = consulted, I = informed. Adapt roles to your organization.",,,,,,,,,

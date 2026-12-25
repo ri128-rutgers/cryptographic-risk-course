@@ -1,0 +1,568 @@
+// Week 1 · Set up the program | Foundations and triggers
+::c2w1q1::Which NIST publication sets the dates for retiring quantum-vulnerable public-key algorithms? {
+  ~FIPS 140-3
+  =NIST IR 8547 #IR 8547 is the transition report\: deprecated after 2030, disallowed after 2035, with a faster schedule announced.
+  ~SP 800-52
+  ~CSF 2.0
+}
+
+// Week 1 · Set up the program | Foundations and triggers
+::c2w1q2::Why is key exchange usually migrated before signatures? {
+  ~It is easier to spell
+  =Key exchange protects confidentiality, and captured traffic can be decrypted later #Harvest-now, decrypt-later targets confidentiality, so new key exchange gives the earliest risk reduction.
+  ~Signatures are already post-quantum
+  ~Regulators forbid changing signatures
+}
+
+// Week 1 · Set up the program | Foundations and triggers
+::c2w1q3::Before running any scan in this course, what must be true? {
+  ~The target is on the public internet
+  =You own the system or hold written authorization #Scanning systems without authorization can be unlawful and can disrupt service.
+  ~The scan runs at night
+  ~Nothing; scanning is always permitted
+}
+
+// Week 1 · Set up the program | Foundations and triggers
+::c2w1q4::In the line Server Temp Key\: X25519, 253 bits, which job is being reported, and why does it matter most? {
+  ~Authentication; it proves the server's identity
+  =Key establishment; it is the part exposed to harvest-now, decrypt-later #The temporary key is the key exchange. Recorded today, it can be broken later to reveal the session.
+  ~Bulk encryption; it is the slowest part
+  ~Hashing; it is already post-quantum
+}
+
+// Week 1 · Set up the program | Foundations and triggers
+::c2w1q5::Why can ML-KEM not simply replace Diffie-Hellman in every protocol? {
+  ~It is too slow
+  =It is a key-encapsulation mechanism with an asymmetric request and response shape, so protocols built around Diffie-Hellman's symmetric shape need redesign #A KEM has encapsulate and decapsulate roles. Protocols that relied on both sides contributing the same kind of value must be reworked.
+  ~It is not standardized
+  ~It needs special hardware
+}
+
+// Week 1 · Set up the program | Foundations and triggers
+::c2w1q6::Your benchmark shows ML-DSA-65 signs in about a millisecond. What is the main deployment concern? {
+  ~Speed
+  =Signature and key size\: about 3,300 and 1,950 bytes, which affects certificate chains, constrained devices and fixed-size fields #Performance is rarely the obstacle. Size is.
+  ~It cannot be verified
+  ~It uses too much memory to run on servers
+}
+
+// Week 1 · Set up the program | Foundations and triggers
+::c2w1q7::Which document must be signed before any discovery scan? {
+  ~The board packet
+  =The rules of engagement naming targets, times, tools and contacts #Scanning without written authority creates legal and operational risk.
+  ~The vendor questionnaire
+  ~The CBOM
+}
+
+// Week 1 · Set up the program | Foundations and triggers
+::c2w1q8::Under NIST IR 8547, what does 'deprecated' mean for an algorithm after 2030? {
+  ~It stops working
+  =It may still be used, but the organization must accept and document the risk #Deprecated permits use with accepted risk. Disallowed, after 2035, does not.
+  ~It is illegal
+  ~It is the same as disallowed
+}
+
+// Week 1 · Set up the program | Foundations and triggers
+::c2w1q9::Which of these is a cryptographic change trigger that gives the least notice? {
+  ~A NIST retirement date
+  =A flaw in a widely used library, or an exposed private key #Library flaws and key exposures demand a response in hours or days.
+  ~The CA/Browser Forum lifetime schedule
+  ~A new FIPS standard
+}
+
+// Week 1 · Set up the program | Foundations and triggers
+::c2w1q10::What is the purpose of running the cycle three times in this course? {
+  ~Repetition for its own sake
+  =To show that inventory, ranking, verification, change and proof are the same steps whatever the trigger #The method carries over; the case does not.
+  ~To cover three different algorithms
+  ~To extend the course
+}
+
+// Week 2 · Discover across the whole footprint | Find
+::c2w2q1::Your external scan shows every public website uses TLS 1.3. What can you conclude about the organization's cryptography? {
+  ~It is fully inventoried
+  =Only that those public endpoints negotiate TLS 1.3; internal services, code, certificates, cloud keys and vendors remain unknown #Public endpoints are one of seven places. TLS 1.3 also does not by itself mean post-quantum key exchange.
+  ~It is post-quantum
+  ~Nothing needs to change
+}
+
+// Week 2 · Discover across the whole footprint | Find
+::c2w2q2::A certificate shows "Public Key Algorithm\: rsaEncryption, 2048 bit" and "Signature Algorithm\: sha256WithRSAEncryption". How should it be classified? {
+  ~Post-quantum
+  =Quantum-vulnerable\: plan replacement under NIST IR 8547 #RSA-2048 with SHA-256 is acceptable today but is quantum-vulnerable and on the retirement schedule.
+  ~Broken today; revoke at once
+  ~Not cryptography
+}
+
+// Week 2 · Discover across the whole footprint | Find
+::c2w2q3::Why express the inventory as a CycloneDX CBOM rather than a spreadsheet alone? {
+  ~It looks more technical
+  =A standard, machine-readable format can be merged across tools, validated and handed to auditors and customers #A common format makes the evidence reusable, which is one of the design principles.
+  ~Spreadsheets are prohibited
+  ~It encrypts the inventory
+}
+
+// Week 2 · Discover across the whole footprint | Find
+::c2w2q4::A key vendor does not answer your questionnaire. What belongs in the inventory? {
+  ~Nothing; leave the vendor out
+  =An entry marked unknown, with the date asked and the follow-up owner #Unknowns are findings. Recording them keeps the inventory honest and drives follow-up.
+  ~An assumption that it is compliant
+  ~A guess based on its marketing
+}
+
+// Week 2 · Discover across the whole footprint | Find
+::c2w2q5::A scan of your public site shows TLS 1.3 with a hybrid group. The site is served through a content-delivery network. What have you learned about your origin servers? {
+  ~They use the same settings
+  =Nothing; the scan saw the edge, and the edge-to-origin connection must be inspected separately #TLS terminates at the edge. The link from edge to origin is a separate connection with its own cryptography.
+  ~They are post-quantum
+  ~They are unreachable
+}
+
+// Week 2 · Discover across the whole footprint | Find
+::c2w2q6::Your scanner reports that no server supports X25519MLKEM768. The scanner is built on OpenSSL 3.0. What should you conclude? {
+  ~No server supports it
+  =Nothing yet; OpenSSL 3.0 cannot offer that group, so the tool cannot detect it #A tool cannot detect what its own library cannot negotiate. Record tool versions and retest with one that supports the algorithm.
+  ~The servers are misconfigured
+  ~The group does not exist
+}
+
+// Week 2 · Discover across the whole footprint | Find
+::c2w2q7::Which two fields turn a finding into a record you can rank? {
+  ~Port and IP address
+  =Owner and data lifetime #Without an owner nobody acts; without a data lifetime you cannot judge harvest-now exposure.
+  ~Tool name and version
+  ~Certificate serial and issuer
+}
+
+// Week 2 · Discover across the whole footprint | Find
+::c2w2q8::The text scanner flags rsa.generate_private_key(..., key_size\=1024) as 'RSA\: plan to replace'. The Semgrep rule flags it as an error. Which is right? {
+  ~The text scanner
+  =The Semgrep rule\: a 1,024-bit RSA key is weak today and belongs on the fix-now list #Key size under 2,048 bits is disallowed now. Structural rules catch what word matching misses.
+  ~Neither
+  ~Both mean the same
+}
+
+// Week 2 · Discover across the whole footprint | Find
+::c2w2q9::What does passive capture show that an active scan does not? {
+  ~The server's private key
+  =What real clients and servers choose in practice, including outbound connections to suppliers #Active scans show what a server will accept; captures show what is really negotiated.
+  ~Data at rest
+  ~Source code
+}
+
+// Week 2 · Discover across the whole footprint | Find
+::c2w2q10::Which statement belongs in a discovery report? {
+  ~"The inventory is complete."
+  ="Coverage is 62 percent of registered systems. These 14 could not be inspected, for these reasons, with these dates." #A stated coverage figure and an unknowns register are what make an inventory defensible.
+  ~"No issues found."
+  ~"All vendors are compliant."
+}
+
+// Week 3 · Rank by risk | Rank
+::c2w3q1::Two systems both use RSA-2048 key exchange. System A carries cafeteria menus over the internet. System B carries patient records between hospitals. Which goes first, and why? {
+  ~A, because it is simpler
+  =B, because its data must stay private for a lifetime and the traffic can be captured #Data lifetime and exposure drive priority.
+  ~Neither; RSA-2048 is fine
+  ~Both at the same moment
+}
+
+// Week 3 · Rank by risk | Rank
+::c2w3q2::A scan finds a server still offering TLS 1.0 with 3DES. Where does that belong? {
+  ~In the long-term post-quantum wave
+  =On the fix-now list; it is weak today regardless of quantum risk #Weak classical cryptography is an immediate fix, separate from the post-quantum program.
+  ~Nowhere; it is acceptable
+  ~In the vendor questionnaire only
+}
+
+// Week 3 · Rank by risk | Rank
+::c2w3q3::Under IR 8547, what does "deprecated" mean for an algorithm? {
+  ~It is banned
+  =It may be used, but the organization must accept and document the risk #Deprecated is a warning state before disallowed.
+  ~It is recommended
+  ~It was never approved
+}
+
+// Week 3 · Rank by risk | Rank
+::c2w3q4::Why flag an internal certificate authority's root key as a long-lead item even though it is not exposed to harvest-now attacks? {
+  ~It is not important
+  =Roots of trust are long-lived and everything issued beneath them depends on them, so replacement takes years #Replacing a root means re-issuing and re-distributing trust across the estate.
+  ~Because it uses AES
+  ~It expires monthly
+}
+
+// Week 3 · Rank by risk | Rank
+::c2w3q5::X \= 12 years, Y \= 3 years, and your planning value for Z is 10 years. What does the exposure test say? {
+  ~Safe, because Z is greater than Y
+  =Exposed\: X + Y \= 15 exceeds Z \= 10, so data sent during the next 3 years will still be sensitive when it can be read #The test is X + Y > Z. Fifteen exceeds ten.
+  ~Safe, because X is greater than Z
+  ~It cannot be determined
+}
+
+// Week 3 · Rank by risk | Rank
+::c2w3q6::A device firmware root of trust scores lower than the patient portal. Why does it still start immediately? {
+  ~It does not
+  =Replacing roots of trust in fielded hardware takes years, and firmware signatures must be trusted for the device's life #Lead time, not score, drives the start date for long-lead items.
+  ~Because signatures are exposed to harvest-now attacks
+  ~Because it is internet-facing
+}
+
+// Week 3 · Rank by risk | Rank
+::c2w3q7::The card payment API carries data that expires in three years. Under Z \= 8 it is in wave 2. What is the right way to report the effect of a shorter Z? {
+  ~Do not mention it
+  ="At Z \= 3 this system moves to wave 1; it can be changed by configuration in weeks" #Sensitivity analysis says what would change and what it would cost, without predicting a date.
+  ~"Quantum computers will arrive in three years"
+  ~Move everything to wave 1
+}
+
+// Week 3 · Rank by risk | Rank
+::c2w3q8::A system must keep using ECDSA until 2032 because the vendor's replacement is late. Under NIST IR 8547, what is required? {
+  ~Nothing
+  =A documented acceptance of risk by the organization, since the algorithm is deprecated after 2030 #Deprecated algorithms may be used with accepted and documented risk until they are disallowed after 2035.
+  ~Immediate shutdown
+  ~A waiver from NIST
+}
+
+// Week 3 · Rank by risk | Rank
+::c2w3q9::Which parameter set is the usual general-purpose choice for key establishment? {
+  ~ML-KEM-512
+  =ML-KEM-768, commonly deployed as the X25519MLKEM768 hybrid #ML-KEM-768 is security category 3 and is the set used in the common TLS hybrid group.
+  ~ML-DSA-87
+  ~SLH-DSA-128s
+}
+
+// Week 3 · Rank by risk | Rank
+::c2w3q10::Where should a server offering TLS 1.0 be tracked? {
+  ~In wave 3 of the post-quantum plan
+  =In ordinary vulnerability management with its normal deadline #It is weak today. It should not wait for a multi-year migration.
+  ~In the vendor register
+  ~Nowhere
+}
+
+// Week 4 · Vendors and the supply chain | Verify
+::c2w4q1::A vendor says its appliance is "FIPS validated and quantum-safe". What is the most useful next step? {
+  ~Take the statement as proof
+  =Look up the module's certificate on NIST's validated-modules list and check which algorithms it covers #A validation certificate lists the algorithms tested. Many validated modules do not yet include post-quantum algorithms.
+  ~Ask for a discount
+  ~Assume it uses ML-KEM
+}
+
+// Week 4 · Vendors and the supply chain | Verify
+::c2w4q2::In a TLS 1.3 session, where would you see evidence of post-quantum key exchange? {
+  ~In the certificate's subject name
+  =In the negotiated key-exchange group, for example X25519MLKEM768 #Hybrid key exchange is negotiated as a named group in the handshake.
+  ~In the HTTP headers
+  ~In the server's hostname
+}
+
+// Week 4 · Vendors and the supply chain | Verify
+::c2w4q3::A supplier provides a signed letter stating it is "post-quantum ready". How should you treat it? {
+  ~As conclusive
+  =As a claim to test\: ask what was tested, on which version, and whether it can be reproduced #Attestations are evidence to examine, not proof.
+  ~As worthless
+  ~As a contract
+}
+
+// Week 4 · Vendors and the supply chain | Verify
+::c2w4q4::Which contract term most directly supports cryptographic agility? {
+  ~A longer warranty
+  =Algorithm updates included in maintenance, with notice of changes #Agility depends on being able to receive and deploy algorithm changes without repurchase.
+  ~A lower price
+  ~A non-disclosure clause
+}
+
+// Week 4 · Vendors and the supply chain | Verify
+::c2w4q5::A vendor says its product "uses FIPS-validated cryptography". What do you check first? {
+  ~The price
+  =The module certificate\: name, version, status, and whether the algorithm you need is on the approved list #The certificate must match the version you run and list the algorithm. "Uses validated cryptography" is weaker than "is validated".
+  ~The vendor's logo
+  ~Nothing; the statement is sufficient
+}
+
+// Week 4 · Vendors and the supply chain | Verify
+::c2w4q6::A supplier endpoint negotiates X25519MLKEM768 with your test client and X25519 with a classical-only client. What is the accurate finding? {
+  ~The supplier is quantum-safe
+  =The endpoint supports hybrid key exchange but does not require it; protection depends on what our clients offer #Support with fallback means your side must be upgraded and the fallback monitored.
+  ~The supplier is non-compliant
+  ~The test failed
+}
+
+// Week 4 · Vendors and the supply chain | Verify
+::c2w4q7::Which carries the most weight in an assessment? {
+  ~A signed attestation
+  =A test you ran and can repeat, with tool versions recorded #Reproducible tests rank above validation certificates, which rank above self-reported documents and attestations.
+  ~A marketing page
+  ~A roadmap slide
+}
+
+// Week 4 · Vendors and the supply chain | Verify
+::c2w4q8::What is the purpose of an evidence pack when you are the supplier? {
+  ~To avoid answering customers
+  =To verify your evidence once and reuse it for many requesters #Reusable evidence scales. It should be current, versioned and explicit about what it does not cover.
+  ~To replace testing
+  ~To hide gaps
+}
+
+// Week 4 · Vendors and the supply chain | Verify
+::c2w4q9::On a cloud platform, who usually decides which key types your application creates and which client library it uses? {
+  ~The provider
+  =You, the customer #The provider sets what its services offer. Customer-side configuration and code are yours, and that is where most gaps sit.
+  ~NIST
+  ~The auditor
+}
+
+// Week 4 · Vendors and the supply chain | Verify
+::c2w4q10::A module's validation certificate is for version 3.0. You run 3.5. What can you claim? {
+  ~That you run a validated module
+  =Only that version 3.0 was validated; 3.5 is not covered unless it has its own certificate or is listed on the existing one #Validation is specific to the versions named on the certificate.
+  ~That the validation applies to all versions
+  ~That validation is unnecessary
+}
+
+// Week 5 · Migrate, and build in agility | Change
+::c2w5q1::What does a hybrid key exchange such as X25519MLKEM768 provide? {
+  ~Twice the speed
+  =Protection that holds if either the classical or the post-quantum component remains secure #Hybrid combines both, hedging against a flaw in either during the transition.
+  ~A way to avoid inventory
+  ~A replacement for certificates
+}
+
+// Week 5 · Migrate, and build in agility | Change
+::c2w5q2::After enabling the hybrid group on a server, an older client still connects using X25519. What does that tell you? {
+  ~The upgrade failed
+  =The fallback works, and sessions from that client are not yet protected against harvest-now attacks #Fallback keeps service running but leaves those sessions classical. Track and retire them.
+  ~The client is post-quantum
+  ~Nothing
+}
+
+// Week 5 · Migrate, and build in agility | Change
+::c2w5q3::Which practice is at the heart of cryptographic agility under NIST CSWP 39? {
+  ~Hard-coding the strongest algorithm in every application
+  =Separating the choice of algorithm from application code so it can be changed by configuration #Abstraction lets algorithms change without rewriting applications.
+  ~Avoiding certificate renewal
+  ~Using one vendor for everything
+}
+
+// Week 5 · Migrate, and build in agility | Change
+::c2w5q4::Why should you measure certificate and handshake size during the lab? {
+  ~For decoration
+  =Post-quantum keys and signatures are larger, which can affect networks, devices and performance #Size differences drive real engineering constraints, especially on constrained devices.
+  ~Because smaller is always insecure
+  ~It is required by HIPAA
+}
+
+// Week 5 · Migrate, and build in agility | Change
+::c2w5q5::After enabling X25519MLKEM768, some users behind one corporate firewall cannot connect. What is the most likely cause? {
+  ~The algorithm is too slow
+  =The ClientHello now exceeds one packet, and the firewall mishandles a split handshake message #The hybrid key share adds about 1,200 bytes, pushing the first message past a single packet. Some middleboxes fail on that.
+  ~The certificate expired
+  ~AES is no longer supported
+}
+
+// Week 5 · Migrate, and build in agility | Change
+::c2w5q6::A server offers only X25519MLKEM768. A partner's client offers only X25519. What happens? {
+  ~They connect with X25519
+  =The handshake fails with an alert, because there is no group in common #Measured in the course build\: alert number 40, handshake failure.
+  ~They connect without encryption
+  ~The server downgrades to TLS 1.2
+}
+
+// Week 5 · Migrate, and build in agility | Change
+::c2w5q7::When should the classical fallback group be removed? {
+  ~Immediately
+  =When measurement shows the share of classical handshakes is small enough to manage by exception, and the remaining clients are named #Fallback sessions remain exposed. Decide with data and a date.
+  ~Never
+  ~When the vendor says so
+}
+
+// Week 5 · Migrate, and build in agility | Change
+::c2w5q8::Why do public certificate lifetimes falling to 47 days by 2029 help a post-quantum migration? {
+  ~They do not
+  =They force certificate automation, which is the same capability needed to reissue every certificate with a new algorithm #Automation built for short lifetimes is the base of certificate agility.
+  ~Shorter certificates are post-quantum
+  ~They reduce key sizes
+}
+
+// Week 5 · Migrate, and build in agility | Change
+::c2w5q9::In the agility drill, why did the old signature still verify in stage 2 but not in stage 3? {
+  ~The key was deleted
+  =Each signature records its algorithm, and the policy's accept-list included the old algorithm in stage 2 and removed it in stage 3 #Recording the algorithm with the object and keeping a separate accept-list lets old and new coexist and lets the old be retired by policy.
+  ~The message changed
+  ~ML-DSA cannot verify Ed25519
+}
+
+// Week 5 · Migrate, and build in agility | Change
+::c2w5q10::What does the KyberSlash finding teach a practitioner? {
+  ~ML-KEM is broken
+  =A sound algorithm can leak through its implementation, so use maintained libraries and keep the ability to patch quickly #The flaw was in implementations, not in the mathematics. Patch speed is part of agility.
+  ~Hybrids are unnecessary
+  ~Timing attacks only affect RSA
+}
+
+// Week 5 · Migrate, and build in agility | Change
+::c2w5q11::You place a post-quantum gateway in front of a legacy system. What must be true of the link between them? {
+  ~Nothing
+  =It still uses classical cryptography, so it must run on a network others cannot observe, and be recorded as a residual risk #Fronting protects the outside link only. The inside link is a stated residual risk.
+  ~It is automatically post-quantum
+  ~It must use TLS 1.0
+}
+
+// Week 5 · Migrate, and build in agility | Change
+::c2w5q12::After the first migration step the after-scan still shows five 'plan to replace' items. Is that a failure? {
+  ~Yes
+  =No; key exchange has moved and signatures have not, which is the expected and honest state after the first step #Report exactly what moved and what did not.
+  ~It means the scan is wrong
+  ~It means the change was rolled back
+}
+
+// Week 6 · Plan, verify and attest | Prove
+::c2w6q1::Which metric best shows that harvest-now, decrypt-later exposure is being closed? {
+  ~Number of meetings held
+  =Share of long-lived-data traffic using post-quantum key exchange #It measures the control that addresses the risk.
+  ~Number of vendors contacted
+  ~Size of the security team
+}
+
+// Week 6 · Plan, verify and attest | Prove
+::c2w6q2::What belongs in a verification record? {
+  ~Only good news
+  =What was checked, how, when, by whom, what was found, and what could not be checked #Limits and unknowns are part of a defensible record.
+  ~Marketing language
+  ~The vendor's brochure
+}
+
+// Week 6 · Plan, verify and attest | Prove
+::c2w6q3::An executive must sign an annual certification that depends on your work. What serves them best? {
+  ~A 200-page technical appendix
+  =One clear page backed by cited evidence they can hand to an examiner #One clear, evidenced document is often enough, and it can be reused with other requesters.
+  ~A verbal assurance
+  ~A dashboard with no dates
+}
+
+// Week 6 · Plan, verify and attest | Prove
+::c2w6q4::Why does the plan include a standing track after the three waves? {
+  ~To extend the budget
+  =Because algorithms and guidance will change again, so inventory and agility must be maintained #The goal is a capability, not a one-time project.
+  ~Because waves always fail
+  ~It should not
+}
+
+// Week 6 · Plan, verify and attest | Prove
+::c2w6q5::An assertion in your verification record has no evidence. What do you do? {
+  ~Delete it
+  =Record it as a claim without evidence, in those words #The signer and the auditor need to see what is supported and what is not.
+  ~Mark it verified
+  ~Ask the vendor to sign it
+}
+
+// Week 6 · Plan, verify and attest | Prove
+::c2w6q6::Which audit technique gives the strongest evidence, and how do you prepare for it? {
+  ~Inquiry; rehearse answers
+  =Reperformance; keep commands, tool versions and target lists so another person can repeat the test #Evidence others can reproduce is the strongest.
+  ~Inspection; print the policy
+  ~Observation; schedule a demo
+}
+
+// Week 6 · Plan, verify and attest | Prove
+::c2w6q7::How should the 'harvest-now exposure closed' metric be defined? {
+  ~Number of servers upgraded
+  =Long-lived-data flows on post-quantum or hybrid key exchange ÷ all long-lived-data flows #The metric must measure the exposure itself, with a fixed numerator, denominator and source.
+  ~Percentage of staff trained
+  ~Number of certificates issued
+}
+
+// Week 6 · Plan, verify and attest | Prove
+::c2w6q8::What does a SHA-256 fingerprint on a status packet establish? {
+  ~That the contents are true
+  =That a copy is identical to the original #A hash shows integrity of the record, not the truth of its claims.
+  ~Who wrote it
+  ~That the migration is complete
+}
+
+// Week 6 · Plan, verify and attest | Prove
+::c2w6q9::Where should cost estimates in the plan come from? {
+  ~A vendor's white paper
+  =A measured pilot of each pattern, multiplied by counts from your inventory, shown as a range #Your own measured effort is the only defensible basis.
+  ~An industry average
+  ~The previous year's budget
+}
+
+// Week 6 · Plan, verify and attest | Prove
+::c2w6q10::NIST publishes a faster deprecation schedule. What should already exist to handle it? {
+  ~Nothing; start a new project
+  =A trigger in the operating rhythm\: rerun the ranking, update the plan and report within an agreed time #A standing capability has defined triggers and a response time.
+  ~A new vendor
+  ~A press release
+}
+
+// Case 2 · A scheduled change: certificate lifetimes | Sustain
+::c2k2q1::What is the maximum validity of a publicly trusted TLS certificate issued from March 15, 2029? {
+  ~398 days
+  ~200 days
+  ~100 days
+  =47 days #Ballot SC-081v3 steps the limit to 200 days in 2026, 100 in 2027 and 47 in 2029.
+}
+
+// Case 2 · A scheduled change: certificate lifetimes | Sustain
+::c2k2q2::The lifetime report marks your internal root certificate 'too long'. What does that mean? {
+  ~A compliance violation
+  =Nothing by itself\: the schedule binds public TLS server certificates; it is a prompt to set an internal lifetime policy #Internal authorities are outside the schedule's scope. Decide and document your own policy.
+  ~The certificate is expired
+  ~The certificate is post-quantum
+}
+
+// Case 2 · A scheduled change: certificate lifetimes | Sustain
+::c2k2q3::The renewal drill issued ML-DSA-65 certificates as quickly as elliptic-curve ones. What is the lesson? {
+  ~Post-quantum certificates are unnecessary
+  =Once issuance is automated, changing the algorithm is a parameter; the slow part in practice is manual approval, distribution and installation #Automation built for short lifetimes is the base of certificate agility.
+  ~RSA is fastest
+  ~Automation is optional
+}
+
+// Case 2 · A scheduled change: certificate lifetimes | Sustain
+::c2k2q4::Which planner factor matters least for this trigger? {
+  ~Who controls the change
+  =Data lifetime #This trigger is date-driven and outage-driven, not harvest-driven.
+  ~Exposure
+  ~Whether the system is customer-facing
+}
+
+// Case 3 · An emergency: a flaw in a cryptographic library | Sustain
+::c2k3q1::After patching a library flaw that could have leaked private keys, what remains to be done? {
+  ~Nothing
+  =Reissue the certificates and keys from affected servers and revoke the old ones #A patch stops further leakage. It does not restore a key that may already have been read.
+  ~Reinstall the operating system
+  ~Wait for the vendor
+}
+
+// Case 3 · An emergency: a flaw in a cryptographic library | Sustain
+::c2k3q2::The operating system's package manager reports the cryptographic library is fully patched. Why is that not sufficient? {
+  ~It is sufficient
+  =Language runtimes, installed packages and supplier products often carry their own bundled or statically linked copies #The course build machine carried three OpenSSL versions plus a static copy the scan could not see.
+  ~Package managers are unreliable
+  ~Patches take a week to apply
+}
+
+// Case 3 · An emergency: a flaw in a cryptographic library | Sustain
+::c2k3q3::Your inventory covers 70 percent of systems when the flaw is announced. How should the other 30 percent be treated? {
+  ~As unaffected
+  =As affected until shown otherwise, and scanned immediately #Unknown is not safe. Coverage gaps are the first thing an emergency exposes.
+  ~Ignored until the next audit
+  ~As the vendor's problem
+}
+
+// Case 3 · An emergency: a flaw in a cryptographic library | Sustain
+::c2k3q4::Which earlier work most shortens the response to this emergency? {
+  ~The board packet
+  =A current inventory with library versions, and automated certificate reissuance #Find and Change are the steps that take the time. Both were built in the earlier weeks and in Case 2.
+  ~The awareness course
+  ~A longer password policy
+}
+
+// Case 3 · An emergency: a flaw in a cryptographic library | Sustain
+::c2k3q5::What do the three cases in this course have in common? {
+  ~The same algorithm
+  =The same six steps\: find, rank, verify, change, prove, sustain #The trigger and the clock differ. The capability is the same.
+  ~The same deadline
+  ~The same vendor
+}
+

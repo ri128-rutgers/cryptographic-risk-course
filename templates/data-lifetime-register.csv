@@ -1,0 +1,4 @@
+Record type,Business owner,What sets the lifetime (law / contract / harm),Source document,Confidentiality lifetime (years),Systems that carry or store it,Crosses observable networks (yes/no),Agreed with records management (date),Agreed with counsel (date)
+Example: clinical records,Chief Medical Information Officer,State retention law; patient lifetime,Records retention schedule v7 s.4,50,Patient portal; records exchange; imaging link,yes,,
+,,,,,,,,
+"Planning values are not legal retention periods. Use the longest of: legal retention, contractual duty, and the period over which disclosure would cause harm.",,,,,,,,

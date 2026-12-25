@@ -1,0 +1,104 @@
+// The risk in board terms | Foundations and triggers
+::c3m1q1::Why can this risk be present before any breach is detected? {
+  ~It cannot
+  =Encrypted data copied today can be decrypted later, so confidentiality may already be lost in effect #Harvest-now, decrypt-later means the exposure starts at capture, not at decryption.
+  ~Because auditors are slow
+  ~Because encryption is optional
+}
+
+// The risk in board terms | Foundations and triggers
+::c3m1q2::What should the board fund\: a migration project or a capability? {
+  ~A single project with an end date
+  =A standing capability to inventory and change cryptography, of which this migration is the first use #Algorithms and guidance will change again.
+  ~Neither
+  ~A new firewall
+}
+
+// What you are accountable for, and who signs | Governance and accountability
+::c3m2q1::An executive signs an annual certification that the organization's cybersecurity program complies with a regulation requiring encryption. Management has no inventory of where encryption is used. What is the exposure? {
+  ~None
+  =The signer is attesting to controls the organization cannot demonstrate #A certification without evidence rests on assumption, and the signer carries it.
+  ~Only a technical one
+  ~It is the vendor's problem
+}
+
+// What you are accountable for, and who signs | Governance and accountability
+::c3m2q2::Which body is expected to oversee cyber risk management under New York's financial cybersecurity regulation? {
+  ~The help desk
+  =The senior governing body, usually the board or a board committee #The 2023 amendments place oversight on the senior governing body.
+  ~An outside auditor only
+  ~No one
+}
+
+// Oversight: questions, metrics and evidence | Governance and accountability
+::c3m3q1::Management reports\: "All critical vendors have confirmed they are post-quantum ready." What is the best follow-up? {
+  ~Thank them and move on
+  =Ask what each vendor committed to in writing, by what date, and how the claims were tested #Confirmation is a claim. Commitments, dates and tests are evidence.
+  ~Ask for the vendors' logos
+  ~Ask whether quantum computers exist
+}
+
+// Oversight: questions, metrics and evidence | Governance and accountability
+::c3m3q2::Which metric tells the board most about agility? {
+  ~Number of staff trained
+  =Days to change an algorithm in a test system #It measures the capability directly.
+  ~Number of certificates
+  ~Annual security budget
+}
+
+// Oversight: questions, metrics and evidence | Governance and accountability
+::c3m3q3::Why should the board keep its own dated record of this oversight? {
+  ~It is not necessary
+  =It shows what was asked, what evidence was seen and what was decided, which is what examiners and courts look for #A defensible record is the board's evidence of oversight.
+  ~To increase paperwork
+  ~Because management cannot be trusted
+}
+
+// Exercise: read the packet and decide | Prove
+::c3m4q1::Which row in the Northfield packet is supported by evidence? {
+  ~Suppliers
+  =Testing on the public website #It is the only row with attached output. The others are statements.
+  ~Agility
+  ~Inventory coverage
+}
+
+// Exercise: read the packet and decide | Prove
+::c3m4q2::Which item most affects the organization's real exposure? {
+  ~The public website
+  =The classical key exchange on the reinsurer link carrying life and annuity files #It carries the longest-lived data across an external link, which is the harvest-now case.
+  ~The program lead's title
+  ~The two internal servers
+}
+
+// Exercise: read the packet and decide | Prove
+::c3m4q3::The packet says inventory is "in progress" with no coverage figure. What should the committee ask for? {
+  ~Nothing
+  =The share of systems inventoried, the list of what cannot be seen, and a date for each #Unknowns must be sized and dated before anyone attests.
+  ~A larger font
+  ~A new vendor
+}
+
+// Exercise: read the packet and decide | Prove
+::c3m4q4::Management asks nothing of the board. How should the committee read that? {
+  ~As good news
+  =As a prompt to ask whether the program has the authority and budget it needs #A program this size with no request usually means the need has not been examined.
+  ~As a reason to cut the budget
+  ~As irrelevant
+}
+
+// Sustain it, and the final assessment | Sustain
+::c3m5q1::When should the committee review the verification record? {
+  ~Never
+  =Before any certification that depends on it is signed #The signer should see the evidence and its limits first.
+  ~Only after an incident
+  ~Every ten years
+}
+
+// Sustain it, and the final assessment | Sustain
+::c3m5q2::NIST announces a faster retirement schedule. What is the committee's first question? {
+  ~Who is to blame
+  =What the change means for our dates and funding #Guidance changes should translate into a revised plan.
+  ~Whether to stop the program
+  ~Whether to change auditors
+}
+

@@ -1,0 +1,203 @@
+Which statement about cryptography in an organization is most accurate?
+A. It is chosen once and lasts the life of the system
+B. It is replaced periodically for several different reasons, and the pace of change is rising
+C. It only changes when a quantum computer is built
+D. It is the vendor's concern alone
+ANSWER: B
+
+A flaw is announced in an encryption library used across the internet. Which organizations recover fastest?
+A. The largest
+B. Those that already know where the library runs and can patch and reissue keys quickly
+C. Those with the newest hardware
+D. Those with the most vendors
+ANSWER: B
+
+Why does this course use post-quantum migration as its example?
+A. It is the only cryptographic change that matters
+B. It is the largest current case, with published dates, and it exercises every step an organization will need again
+C. Because quantum computers are already breaking encryption
+D. Because the other changes are finished
+ANSWER: B
+
+A hospital's software vendor pushes an update. Which protection tells the hospital's servers that the update really came from the vendor?
+A. Encryption
+B. A digital signature
+C. A firewall
+D. A password
+ANSWER: B
+
+Which statement is accurate?
+A. Encryption only matters for data stored on disks
+B. Encryption protects data both in transit and at rest
+C. Signatures keep data secret
+D. Only technology companies depend on these protections
+ANSWER: B
+
+Your organization uses a cloud payroll provider. Whose cryptography protects your employees' payroll data in that system?
+A. Yours alone
+B. Mostly the provider's, which you inherit
+C. Nobody's; cloud data is not encrypted
+D. The employees'
+ANSWER: B
+
+Who chose the encryption used when you sign in to your bank?
+A. You did
+B. The people who built your browser and the bank's systems
+C. Your internet provider
+D. Nobody; it is automatic and fixed forever
+ANSWER: B
+
+A colleague says, "Quantum computers that can break encryption do not exist, so there is nothing to do yet." What is the best response?
+A. They are right; wait for a working machine
+B. The risk is not only quantum, and migration takes years, so planning starts before the threat is proven
+C. Encryption has already been broken, so it is too late
+D. Only government needs to act
+ANSWER: B
+
+What did NIST say on December 3, 2026?
+A. That RSA has been broken
+B. That its post-quantum standards are withdrawn
+C. That it remains confident in its post-quantum standards and will publish a faster retirement schedule for older methods
+D. Nothing
+ANSWER: C
+
+Which is an example of the "plumbing" pressure?
+A. A larger quantum computer
+B. A server still accepting an outdated protocol version
+C. A new mathematical proof
+D. A longer password policy
+ANSWER: B
+
+What does the SHA-1 episode show?
+A. That algorithms never fail
+B. That retiring a widely used algorithm took more than a decade even with clear warning
+C. That quantum computers already exist
+D. That encryption is unnecessary
+ANSWER: B
+
+A law firm's files for a merger must stay confidential for 15 years. The firm expects its migration to take 4 years. For the data to be safe, how long must today's encryption hold?
+A. At least 4 years
+B. At least 11 years
+C. At least 15 years
+D. More than 19 years
+ANSWER: D
+
+Why does harvest-now, decrypt-later affect encryption more urgently than signatures?
+A. Signatures cannot be forged
+B. Encrypted data captured today can be decrypted later, while a signature must be forged at the time it is relied on
+C. Signatures are already post-quantum
+D. It does not; they are identical
+ANSWER: B
+
+Which organization faces the greatest harvest-now exposure?
+A. A retailer holding card numbers that expire in three years
+B. A health system holding lifetime medical records
+C. A news site with public articles
+D. A weather service
+ANSWER: B
+
+How would an organization know its encrypted traffic had been copied for later decryption?
+A. An alert would fire
+B. It usually would not; copying traffic in transit leaves no trace on the organization's systems
+C. Files would go missing
+D. The bank would call
+ANSWER: B
+
+Which standard replaces RSA and elliptic-curve methods for key exchange?
+A. AES-256
+B. ML-KEM (FIPS 203)
+C. SHA-3
+D. TLS 1.2
+ANSWER: B
+
+Under NIST IR 8547 as published, what happens to quantum-vulnerable public-key algorithms after 2035?
+A. They are recommended
+B. They are deprecated
+C. They are disallowed
+D. Nothing changes
+ANSWER: C
+
+What does "cryptographic agility" mean?
+A. Encrypting data faster
+B. Being able to replace cryptographic algorithms without rebuilding systems
+C. Using the longest keys available
+D. Outsourcing security to a vendor
+ANSWER: B
+
+A colleague says: "We use AES-256, so quantum computers are not our problem." What is the best reply?
+A. Correct
+B. AES stays, but the keys for it are agreed with public-key methods that must be replaced
+C. AES is broken by quantum computers
+D. We should stop encrypting
+ANSWER: B
+
+What does a hybrid key exchange do?
+A. Uses two quantum computers
+B. Combines a classical method and a post-quantum method so an attacker must break both
+C. Removes encryption
+D. Halves the key size
+ANSWER: B
+
+A regional bank's card-payment environment is assessed each year. What does the card-industry standard already require about cryptography?
+A. Nothing
+B. A documented inventory of cipher suites and protocols in use, reviewed at least every 12 months
+C. Use of quantum computers
+D. That all data be deleted annually
+ANSWER: B
+
+Why would a law firm with no regulator for cryptography still need to act?
+A. It would not
+B. Its regulated clients pass their requirements down, and the duty to protect client information applies
+C. Law firms do not use encryption
+D. Because of quantum computers in courtrooms
+ANSWER: B
+
+Under New York's financial cybersecurity regulation, who signs the annual certification of compliance?
+A. Any employee
+B. An outside vendor
+C. The highest-ranking executive and the CISO
+D. Nobody signs it
+ANSWER: C
+
+Which fact from your own organization most determines how urgent this is?
+A. The number of employees
+B. How long your most sensitive information must stay private, and whether it crosses networks others can observe
+C. The brand of your laptops
+D. Your annual revenue
+ANSWER: B
+
+Your action note names no lead for this work. What is the right next step?
+A. Wait for an audit
+B. Raise it with your manager and the security lead, with the note as the reason
+C. Hire a quantum physicist
+D. Buy new hardware
+ANSWER: B
+
+A vendor's proposal says its product is "quantum-safe with military-grade encryption". What should you do?
+A. Accept it; the claim is clear
+B. Ask which algorithms and NIST standards are implemented, in which version, and for the validation certificate
+C. Reject the vendor immediately
+D. Ask for a discount
+ANSWER: B
+
+A supplier says its new release uses ML-KEM for key exchange but still signs with RSA. How should you read that?
+A. The product is fully migrated
+B. Partly migrated: key exchange addresses harvest-now risk, and signatures remain to be changed
+C. The product is insecure today
+D. ML-KEM is not a real standard
+ANSWER: B
+
+You are renewing a five-year contract for a records system. Which term best protects your organization?
+A. A promise to "stay current"
+B. A dated commitment to support named NIST standards, delivery of a cryptographic bill of materials, and the right to updates without repurchase
+C. A lower price
+D. A longer contract
+ANSWER: B
+
+Which action shows cryptographic agility rather than a one-time fix?
+A. Buying the longest keys available
+B. Replacing one algorithm everywhere by hand
+C. Designing systems so algorithms are set by policy and can be changed through configuration
+D. Turning off encryption during upgrades
+ANSWER: C
+

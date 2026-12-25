@@ -1,0 +1,8 @@
+Metric,Numerator,Denominator,Source of numerator,Source of denominator,Baseline value,Baseline date,Target,Target date,Owner,Reported
+Inventory coverage,Systems inspected from at least two vantage points,Systems in the asset register,Inventory,Asset register,,,,,,Quarterly
+Harvest-now exposure closed,Long-lived-data flows using post-quantum or hybrid key exchange,All long-lived-data flows,Handshake captures,Data lifetime register and flow list,,,,,,Quarterly
+Supplier readiness,Critical suppliers with a dated written commitment and rank 1-3 evidence,Critical suppliers,Vendor assessments,Supplier register,,,,,,Quarterly
+Fix-now items open,Count of open weak-cryptography findings (also report age of oldest),n/a,Vulnerability management,n/a,,,,,,Monthly
+Time to change an algorithm,Elapsed days from decision to verified change on a named test system,n/a,Agility drill record,n/a,,,,,,Yearly
+Fallback share,Handshakes negotiated with a classical-only group on migrated endpoints,All handshakes on migrated endpoints,Server or edge logs,Server or edge logs,,,,,,Monthly
+Certificate automation,Certificates issued and renewed with no manual step,All certificates in the inventory,Certificate management,Inventory,,,,,,Quarterly

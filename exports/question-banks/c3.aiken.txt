@@ -1,0 +1,91 @@
+Why can this risk be present before any breach is detected?
+A. It cannot
+B. Encrypted data copied today can be decrypted later, so confidentiality may already be lost in effect
+C. Because auditors are slow
+D. Because encryption is optional
+ANSWER: B
+
+What should the board fund: a migration project or a capability?
+A. A single project with an end date
+B. A standing capability to inventory and change cryptography, of which this migration is the first use
+C. Neither
+D. A new firewall
+ANSWER: B
+
+An executive signs an annual certification that the organization's cybersecurity program complies with a regulation requiring encryption. Management has no inventory of where encryption is used. What is the exposure?
+A. None
+B. The signer is attesting to controls the organization cannot demonstrate
+C. Only a technical one
+D. It is the vendor's problem
+ANSWER: B
+
+Which body is expected to oversee cyber risk management under New York's financial cybersecurity regulation?
+A. The help desk
+B. The senior governing body, usually the board or a board committee
+C. An outside auditor only
+D. No one
+ANSWER: B
+
+Management reports: "All critical vendors have confirmed they are post-quantum ready." What is the best follow-up?
+A. Thank them and move on
+B. Ask what each vendor committed to in writing, by what date, and how the claims were tested
+C. Ask for the vendors' logos
+D. Ask whether quantum computers exist
+ANSWER: B
+
+Which metric tells the board most about agility?
+A. Number of staff trained
+B. Days to change an algorithm in a test system
+C. Number of certificates
+D. Annual security budget
+ANSWER: B
+
+Why should the board keep its own dated record of this oversight?
+A. It is not necessary
+B. It shows what was asked, what evidence was seen and what was decided, which is what examiners and courts look for
+C. To increase paperwork
+D. Because management cannot be trusted
+ANSWER: B
+
+Which row in the Northfield packet is supported by evidence?
+A. Suppliers
+B. Testing on the public website
+C. Agility
+D. Inventory coverage
+ANSWER: B
+
+Which item most affects the organization's real exposure?
+A. The public website
+B. The classical key exchange on the reinsurer link carrying life and annuity files
+C. The program lead's title
+D. The two internal servers
+ANSWER: B
+
+The packet says inventory is "in progress" with no coverage figure. What should the committee ask for?
+A. Nothing
+B. The share of systems inventoried, the list of what cannot be seen, and a date for each
+C. A larger font
+D. A new vendor
+ANSWER: B
+
+Management asks nothing of the board. How should the committee read that?
+A. As good news
+B. As a prompt to ask whether the program has the authority and budget it needs
+C. As a reason to cut the budget
+D. As irrelevant
+ANSWER: B
+
+When should the committee review the verification record?
+A. Never
+B. Before any certification that depends on it is signed
+C. Only after an incident
+D. Every ten years
+ANSWER: B
+
+NIST announces a faster retirement schedule. What is the committee's first question?
+A. Who is to blame
+B. What the change means for our dates and funding
+C. Whether to stop the program
+D. Whether to change auditors
+ANSWER: B
+

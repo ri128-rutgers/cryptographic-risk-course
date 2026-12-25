@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest identifier="c2_qti" xmlns="http://www.imsglobal.org/xsd/imsccv1p1/imscp_v1p1"><metadata><schema>IMS Content</schema><schemaversion>1.1.3</schemaversion></metadata><organizations/><resources><resource identifier="bank" type="imsqti_xmlv1p2"><file href="bank/bank.xml"/></resource></resources></manifest>
